@@ -9,7 +9,7 @@ function isExternal(href: string) {
 }
 
 function ProjectCard({ p }: { p: Project }) {
-  const ext = isExternal(p.live.href)
+  const ext = p.live ? isExternal(p.live.href) : false
   return (
     <article
       className={cn(
@@ -55,6 +55,13 @@ function ProjectCard({ p }: { p: Project }) {
         </ul>
 
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-3">
+          {!p.live && (
+            <span className="inline-flex min-h-11 items-center gap-2 border-2 border-primary/30 px-4 font-semibold text-muted-foreground">
+              <span className="size-2 rounded-full bg-amber-400" aria-hidden />
+              Back soon
+            </span>
+          )}
+          {p.live && (
           <a
             href={p.live.href}
             {...(ext ? { target: "_blank", rel: "noopener" } : {})}
@@ -65,6 +72,7 @@ function ProjectCard({ p }: { p: Project }) {
             <ArrowUpRight className="size-4" aria-hidden />
             <span className="sr-only">: {p.title}{ext ? " (opens in a new tab)" : ""}</span>
           </a>
+          )}
           {p.more && (
             <a href={p.more.href} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-brand">
               {p.more.label}

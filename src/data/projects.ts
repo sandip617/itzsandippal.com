@@ -15,7 +15,7 @@ export type Project = {
   imageAlt: string
   // logo art instead of a screenshot
   logo?: boolean
-  live: { label: string; href: string }
+  live?: { label: string; href: string } // no live link: card shows "Back soon"
   more?: { label: string; href: string }
   code?: string
   wide?: boolean
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     image: jhograLogo,
     imageAlt: "Jhogra Card logo",
     logo: true,
-    live: { label: "Play", href: "https://jhogra.itzsandippal.com" },
+    // Offline until it moves to a new server; restore: live: { label: "Play", href: "https://jhogra.itzsandippal.com" },
   },
   {
     title: "Happy Birthday Mittar",
