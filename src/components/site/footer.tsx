@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-react"
 
 import { site } from "@/lib/site"
+import { Newsletter } from "./newsletter"
 
 export function Footer() {
   const links = [
@@ -17,6 +18,7 @@ export function Footer() {
           <br />
           <span className="text-blue-300">Did it work on you?</span>
         </p>
+        <Newsletter />
         <div className="mt-12 flex flex-col gap-6 border-t-2 border-zinc-700 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-zinc-300">© {new Date().getFullYear()} Sandip Pal · Marketer &amp; AI builder</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 font-semibold">

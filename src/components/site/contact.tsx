@@ -14,7 +14,7 @@ const goals = ["Grow our audience", "Launch something new", "Look more professio
 const field = "h-12 border-2 border-primary bg-background px-3 text-base md:text-base"
 const select = `${field} w-full appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2318181B' stroke-width='2' fill='none'/%3E%3C/svg%3E")] bg-[position:right_14px_center] bg-no-repeat pr-10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50`
 
-type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message: string }
+type Status = { state: "idle" | "sending" | "sent" | "mailto" } | { state: "error"; message: string }
 
 type Errors = Partial<Record<"name" | "email" | "service" | "goal", string>>
 
@@ -76,7 +76,13 @@ export function Contact() {
     }
 
     if (WEB3FORMS_KEY === "WEB3FORMS_KEY") {
-      setStatus({ state: "error", message: "The form isn’t connected yet. Please email or WhatsApp me instead." })
+      // No form key yet: open the visitor's email app with the brief filled in
+      const body = ["name", "email", "business", "service", "goal", "message"]
+        .filter((k) => data[k]?.trim())
+        .map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${data[k].trim()}`)
+        .join("\n")
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`New brief: ${data.service} for ${data.name}`)}&body=${encodeURIComponent(body)}`
+      setStatus({ state: "mailto" })
       return
     }
 
@@ -209,6 +215,11 @@ export function Contact() {
                     <span className="text-destructive">*</span> required
                   </p>
                 </div>
+                {status.state === "mailto" && (
+                  <p role="status" className="border-2 border-primary bg-muted p-3 text-sm font-semibold sm:col-span-2">
+                    Your email app should open with the brief filled in. Just press send. Nothing opened? Email or WhatsApp me.
+                  </p>
+                )}
                 {status.state === "error" && (
                   <p role="alert" className="border-2 border-destructive bg-destructive/5 p-3 text-sm font-semibold text-destructive sm:col-span-2">
                     {status.message}

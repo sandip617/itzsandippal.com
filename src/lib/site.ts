@@ -10,6 +10,9 @@ export const site = {
 // PASTE YOUR WEB3FORMS ACCESS KEY HERE (free at web3forms.com). It is safe to be public.
 export const WEB3FORMS_KEY = "WEB3FORMS_KEY"
 
+// MailerLite form "Website popup (50% scroll)" -> group "Website newsletter"
+export const NEWSLETTER_URL = "https://assets.mailerlite.com/jsonp/2780838/forms/203667046511150673/subscribe"
+
 export const navLinks = [
   { label: "Projects", href: "#work" },
   { label: "About", href: "#about" },
