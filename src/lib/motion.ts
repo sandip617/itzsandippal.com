@@ -81,7 +81,7 @@ export function useScrollMotion() {
           const split = SplitText.create(el, { type: "words" })
           gsap.from(split.words, {
             opacity: 0.1,
-            yPercent: 45,
+            yPercent: 15,
             stagger: 0.1,
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 90%", end: "top 55%", scrub: 0.5 },

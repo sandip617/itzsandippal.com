@@ -37,13 +37,13 @@ function ProjectCard({ p }: { p: Project }) {
               : p.center ? "size-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]" : "size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]",
           )}
         />
-        <span className="absolute top-3 left-3 border-2 border-primary bg-card px-2 py-0.5 text-xs font-bold tracking-wider uppercase">
-          {p.kind}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-        <h3 className="font-heading text-2xl font-extrabold tracking-tight">{p.title}</h3>
+        <div className="flex flex-col-reverse gap-1.5">
+          <h3 className="font-heading text-2xl font-extrabold tracking-tight">{p.title}</h3>
+          <p className="text-xs font-bold tracking-wider text-brand uppercase">{p.kind}</p>
+        </div>
         <p className="text-base leading-relaxed text-muted-foreground">{p.problem}</p>
 
         <ul aria-label="Tools used" className="flex flex-wrap gap-1.5">
