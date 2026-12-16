@@ -39,7 +39,7 @@ export const projects: Project[] = [
     more: { label: "How it works", href: "/projects/news-board/" },
     code: "https://github.com/sandip617/news-board",
     wide: true,
-    productHunt: { date: "2026-12-22", slug: "news-board" },
+    productHunt: { date: "2026-12-17", slug: "news-board" },
     liveStat: "newsBoardEditions",
   },
   {
@@ -51,6 +51,7 @@ export const projects: Project[] = [
     imageAlt: "YT Premium Vibe logo with its eleven feature names",
     live: { label: "Get it", href: "/projects/yt-premium-vibe/" },
     code: "https://github.com/sandip617/YT-Premium-Vibe-Extension",
+    productHunt: { date: "2026-12-20", slug: "yt-premium-vibe" },
   },
   {
     title: "SB Assistant",
@@ -61,7 +62,7 @@ export const projects: Project[] = [
     imageAlt: "SB Assistant's glowing gold ring showing SB online",
     live: { label: "Get it", href: "/projects/sb-assistant/" },
     code: "https://github.com/sandip617/SB-Assistant",
-    productHunt: { date: "2027-01-14", slug: "sb-assistant-2" },
+    productHunt: { date: "2026-12-29", slug: "sb-assistant-2" },
   },
   {
     title: "NN Tab",
@@ -73,7 +74,7 @@ export const projects: Project[] = [
     live: { label: "Get it", href: "/projects/nn-tab/" },
     code: "https://github.com/sandip617/Safari-New_Tab_Extension",
     wide: true,
-    productHunt: { date: "2027-01-06", slug: "nn-tab" },
+    productHunt: { date: "2026-12-23", slug: "nn-tab" },
   },
   {
     title: "Jhogra Card",
@@ -96,6 +97,6 @@ export const projects: Project[] = [
     live: { label: "Make a card", href: "https://greetingcard.itzsandippal.com/" },
     code: "https://github.com/sandip617/happy-birthday-mittar",
     wide: true,
-    productHunt: { date: "2027-01-12", slug: "greeting-card" },
+    productHunt: { date: "2026-12-26", slug: "greeting-card" },
   },
 ]
