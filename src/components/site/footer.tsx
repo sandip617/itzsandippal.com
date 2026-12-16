@@ -9,6 +9,8 @@ export function Footer() {
     { label: "WhatsApp", href: site.whatsapp },
     { label: "Resume", href: site.resume },
     { label: "GitHub", href: site.github },
+    { label: "Facebook", href: site.facebook },
+    { label: "Product Hunt", href: site.productHunt },
   ]
   return (
     <footer className="border-t-2 border-primary bg-primary text-primary-foreground">

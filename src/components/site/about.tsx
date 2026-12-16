@@ -8,7 +8,7 @@ const how = [
 
 // data-count numbers count up on scroll (lib/motion.ts); the real value is already in the HTML
 const stats = [
-  { value: "6", count: 6, label: "Projects live" },
+  { value: "5", count: 5, label: "Projects live" },
   { value: "4", count: 4, label: "Services" },
   { value: "2", count: 2, label: "Languages: EN + বাংলা" },
 ]

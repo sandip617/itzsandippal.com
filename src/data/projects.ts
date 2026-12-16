@@ -21,6 +21,10 @@ export type Project = {
   wide?: boolean
   // crop screenshot around its middle instead of the top
   center?: boolean
+  // Product Hunt launch: shows "Launching on Product Hunt · date" before the day, then links to the post
+  productHunt?: { date: string; slug: string }
+  // live number fetched from the project's own data, e.g. News Board editions
+  liveStat?: "newsBoardEditions"
 }
 
 export const projects: Project[] = [
@@ -35,6 +39,8 @@ export const projects: Project[] = [
     more: { label: "How it works", href: "/projects/news-board/" },
     code: "https://github.com/sandip617/news-board",
     wide: true,
+    productHunt: { date: "2026-12-22", slug: "news-board" },
+    liveStat: "newsBoardEditions",
   },
   {
     title: "YT Premium Vibe",
@@ -55,6 +61,7 @@ export const projects: Project[] = [
     imageAlt: "SB Assistant's glowing gold ring showing SB online",
     live: { label: "Get it", href: "/projects/sb-assistant/" },
     code: "https://github.com/sandip617/SB-Assistant",
+    productHunt: { date: "2027-01-14", slug: "sb-assistant-2" },
   },
   {
     title: "NN Tab",
@@ -66,6 +73,7 @@ export const projects: Project[] = [
     live: { label: "Get it", href: "/projects/nn-tab/" },
     code: "https://github.com/sandip617/Safari-New_Tab_Extension",
     wide: true,
+    productHunt: { date: "2027-01-06", slug: "nn-tab" },
   },
   {
     title: "Jhogra Card",
@@ -78,15 +86,16 @@ export const projects: Project[] = [
     // Offline until it moves to a new server; restore: live: { label: "Play", href: "https://jhogra.itzsandippal.com" },
   },
   {
-    title: "Happy Birthday Mittar",
-    kind: "Greeting card maker",
-    problem: "Anyone can make a Bangla or English birthday or Puja card, or a short video, and share it on WhatsApp.",
-    tools: ["HTML", "CSS", "JavaScript"],
+    title: "Greeting Card",
+    kind: "Birthday & puja cards",
+    problem: "Anyone can make a Bangla or English birthday or Puja card with their own photo, and share it on WhatsApp in one tap.",
+    tools: ["HTML", "CSS", "JavaScript", "Cloudflare"],
     image: birthday,
     imageAlt: "Pink greeting page with balloons reading Shubhechha janao",
     center: true,
-    live: { label: "Make a card", href: "https://sandip617.github.io/happy-birthday-mittar/" },
+    live: { label: "Make a card", href: "https://greetingcard.itzsandippal.com/" },
     code: "https://github.com/sandip617/happy-birthday-mittar",
     wide: true,
+    productHunt: { date: "2027-01-12", slug: "greeting-card" },
   },
 ]

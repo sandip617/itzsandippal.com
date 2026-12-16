@@ -5,6 +5,8 @@ export const site = {
   whatsapp: "https://wa.me/917022232721",
   resume: "https://drive.google.com/file/d/1Qk2pTwz7YxaBRVpa8wJCCOfTdFUlVDJF/view?usp=sharing",
   github: "https://github.com/sandip617",
+  facebook: "https://www.facebook.com/share/1BDF9VjN7M/",
+  productHunt: "https://www.producthunt.com/@sandip_pal_617",
 }
 
 // PASTE YOUR WEB3FORMS ACCESS KEY HERE (free at web3forms.com). It is safe to be public.

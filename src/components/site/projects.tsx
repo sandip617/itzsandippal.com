@@ -1,11 +1,53 @@
 // Adapted from 21st Kokonut UI "Bento Grid" (kokonutd/bento-grid), restyled to MASTER
-import { ArrowRight, ArrowUpRight, CodeXml } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CodeXml, Newspaper } from "lucide-react"
+import { useEffect, useState } from "react"
 
 import { projects, type Project } from "@/data/projects"
 import { cn } from "@/lib/utils"
 
 function isExternal(href: string) {
   return href.startsWith("http")
+}
+
+// Product Hunt: "Launching · 22 Dec" until launch day (Pacific), then a link to the post
+function ProductHuntBadge({ ph }: { ph: NonNullable<Project["productHunt"]> }) {
+  const launched = Date.now() >= new Date(`${ph.date}T00:01:00-08:00`).getTime()
+  const day = new Date(`${ph.date}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+  const inner = (
+    <>
+      <span className="grid size-5 place-items-center rounded-full bg-[#ff6154] text-[11px] font-extrabold text-white" aria-hidden>
+        P
+      </span>
+      {launched ? "On Product Hunt" : `Launching on Product Hunt · ${day}`}
+    </>
+  )
+  const cls = "inline-flex w-fit items-center gap-2 border border-[#ff6154]/40 bg-[#ff6154]/10 px-2.5 py-1 text-xs font-bold text-[#c0392b]"
+  return launched ? (
+    <a href={`https://www.producthunt.com/posts/${ph.slug}`} target="_blank" rel="noopener" className={`${cls} hover:bg-[#ff6154]/20`}>
+      {inner}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    <p className={cls}>{inner}</p>
+  )
+}
+
+// Live count of News Board editions, read from the board's own index; hidden until it loads
+function NewsBoardEditions() {
+  const [n, setN] = useState<number | null>(null)
+  useEffect(() => {
+    fetch("https://news.itzsandippal.com/data/index.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setN(Array.isArray(j?.days) ? j.days.length : null))
+      .catch(() => {})
+  }, [])
+  if (!n) return null
+  return (
+    <p className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+      <Newspaper className="size-4 text-brand" aria-hidden />
+      {n} editions published so far, a new one every morning
+    </p>
+  )
 }
 
 function ProjectCard({ p }: { p: Project }) {
@@ -45,6 +87,8 @@ function ProjectCard({ p }: { p: Project }) {
           <p className="text-xs font-bold tracking-wider text-brand uppercase">{p.kind}</p>
         </div>
         <p className="text-base leading-relaxed text-muted-foreground">{p.problem}</p>
+        {p.liveStat === "newsBoardEditions" && <NewsBoardEditions />}
+        {p.productHunt && <ProductHuntBadge ph={p.productHunt} />}
 
         <ul aria-label="Tools used" className="flex flex-wrap gap-1.5">
           {p.tools.map((t) => (
@@ -110,7 +154,7 @@ export function Projects() {
             Proof, not promises.
           </h2>
           <p className="max-w-md text-lg text-muted-foreground">
-            Six things I planned, built with AI and shipped. Every one is live and free to use.
+            Six things I planned, built with AI and shipped. Five are live and free to use, and one is coming back soon.
           </p>
           <p className="text-sm text-muted-foreground">
             Installing a Safari extension?{" "}
