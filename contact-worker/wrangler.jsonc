@@ -1,0 +1,7 @@
+{
+  "name": "itzsandippal-contact",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Sends from form@notify.itzsandippal.com (notify. is onboarded to Cloudflare Email Sending)
+  "send_email": [{ "name": "EMAIL" }]
+}

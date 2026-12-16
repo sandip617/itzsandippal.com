@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { site, WEB3FORMS_KEY } from "@/lib/site"
+import { site, CONTACT_API } from "@/lib/site"
 import { SectionHeading } from "./section-heading"
 
 const services = ["Digital Marketing & SEO", "Content Creation", "AI-built Website", "Photo & Video", "Not sure yet"]
@@ -88,36 +88,21 @@ export function Contact() {
 
     setStatus({ state: "sending" })
     try {
-      let ok = false
-      if (WEB3FORMS_KEY !== "WEB3FORMS_KEY") {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject, from_name: "itzsandippal.com" }),
-        })
-        ok = Boolean((await res.json()).success)
-      } else {
-        // FormSubmit: no key needed; the first message sends an Activate link to the inbox once
-        const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
-          signal: AbortSignal.timeout(8000), // FormSubmit sometimes hangs: give up and open the email app
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: data.name,
-            email: data.email,
-            business: data.business || "-",
-            service: data.service,
-            goal: data.goal,
-            message: data.message || "-",
-            _subject: subject,
-            _replyto: data.email,
-            _template: "table",
-            _captcha: "false",
-          }),
-        })
-        const json = await res.json()
-        ok = json.success === true || json.success === "true"
-      }
+      // Our own Cloudflare Worker (contact-worker/) emails the brief to Sandip's inbox
+      const res = await fetch(CONTACT_API, {
+        signal: AbortSignal.timeout(10000), // if it ever hangs, fall back to the email app
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          business: data.business || "",
+          service: data.service,
+          goal: data.goal,
+          message: data.message || "",
+        }),
+      })
+      const ok = res.ok && (await res.json()).ok === true
       if (!ok) {
         openMail()
         return

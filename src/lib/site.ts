@@ -9,8 +9,8 @@ export const site = {
   productHunt: "https://www.producthunt.com/@sandip_pal_617",
 }
 
-// PASTE YOUR WEB3FORMS ACCESS KEY HERE (free at web3forms.com). It is safe to be public.
-export const WEB3FORMS_KEY = "WEB3FORMS_KEY"
+// Contact form backend: our own Cloudflare Worker (code in contact-worker/)
+export const CONTACT_API = "https://itzsandippal-contact.itzsandip617.workers.dev/brief"
 
 // MailerLite form "Website popup (50% scroll)" -> group "Website newsletter"
 export const NEWSLETTER_URL = "https://assets.mailerlite.com/jsonp/2780838/forms/203667046511150673/subscribe"
