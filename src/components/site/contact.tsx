@@ -99,6 +99,7 @@ export function Contact() {
       } else {
         // FormSubmit: no key needed; the first message sends an Activate link to the inbox once
         const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+          signal: AbortSignal.timeout(8000), // FormSubmit sometimes hangs: give up and open the email app
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
