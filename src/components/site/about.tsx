@@ -20,7 +20,7 @@ export function About() {
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
         <SectionHeading
           id="about-title"
-          kicker="02 · About"
+          kicker="02 · About Sandip Pal"
           title={
             <>
               Business brain.
