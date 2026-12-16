@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sandippal.com/</loc>
+    <loc>https://itzsandippal.com/</loc>
     <lastmod>2026-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -20,5 +20,8 @@
   </url>
   <url>
     <loc>https://itzsandippal.com/projects/sb-assistant/</loc>
+  </url>
+  <url>
+    <loc>https://itzsandippal.com/projects/nn-tab/</loc>
   </url>
 </urlset>
