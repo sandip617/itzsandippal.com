@@ -7,6 +7,7 @@ export const site = {
   github: "https://github.com/sandip617",
   facebook: "https://www.facebook.com/share/1BDF9VjN7M/",
   productHunt: "https://www.producthunt.com/@sandip_pal_617",
+  linkedin: "https://www.linkedin.com/in/itzsandippal/",
 }
 
 // Contact form backend: our own Cloudflare Worker (code in contact-worker/)

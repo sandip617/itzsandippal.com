@@ -11,6 +11,7 @@ export function Footer() {
     { label: "GitHub", href: site.github },
     { label: "Facebook", href: site.facebook },
     { label: "Product Hunt", href: site.productHunt },
+    { label: "LinkedIn", href: site.linkedin },
   ]
   return (
     <footer className="border-t-2 border-primary bg-primary text-primary-foreground">
