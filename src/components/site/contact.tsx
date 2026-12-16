@@ -75,36 +75,57 @@ export function Contact() {
       return
     }
 
-    if (WEB3FORMS_KEY === "WEB3FORMS_KEY") {
-      // No form key yet: open the visitor's email app with the brief filled in
+    const subject = `New brief: ${data.service} for ${data.name}${data.business ? ` (${data.business})` : ""}`
+    // Last resort: open the visitor's email app with the brief filled in
+    const openMail = () => {
       const body = ["name", "email", "business", "service", "goal", "message"]
         .filter((k) => data[k]?.trim())
         .map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${data[k].trim()}`)
         .join("\n")
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`New brief: ${data.service} for ${data.name}`)}&body=${encodeURIComponent(body)}`
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       setStatus({ state: "mailto" })
-      return
     }
 
     setStatus({ state: "sending" })
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          ...data,
-          access_key: WEB3FORMS_KEY,
-          subject: `New brief: ${data.service} for ${data.name}${data.business ? ` (${data.business})` : ""}`,
-          from_name: "itzsandippal.com",
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.message)
+      let ok = false
+      if (WEB3FORMS_KEY !== "WEB3FORMS_KEY") {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject, from_name: "itzsandippal.com" }),
+        })
+        ok = Boolean((await res.json()).success)
+      } else {
+        // FormSubmit: no key needed; the first message sends an Activate link to the inbox once
+        const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            business: data.business || "-",
+            service: data.service,
+            goal: data.goal,
+            message: data.message || "-",
+            _subject: subject,
+            _replyto: data.email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        })
+        const json = await res.json()
+        ok = json.success === true || json.success === "true"
+      }
+      if (!ok) {
+        openMail()
+        return
+      }
       form.reset()
       setStatus({ state: "sent" })
       if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "brief_form" })
     } catch {
-      setStatus({ state: "error", message: "That didn’t send. Please try again, or email or WhatsApp me." })
+      openMail()
     }
   }
 
