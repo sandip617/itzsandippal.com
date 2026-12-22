@@ -30,6 +30,9 @@ export function Hero() {
         id="hero-title"
         className={`${enter} mt-6 font-heading text-[clamp(3rem,8.6vw,8rem)] leading-[0.9] font-extrabold tracking-[-0.045em] delay-100`}
       >
+        <span data-hero-line="1" className="mb-3 block text-[0.42em] leading-none tracking-[-0.03em]">
+          Sandip Pal
+        </span>
         <span data-hero-line="1" className="block">
           Marketing mind.
         </span>

@@ -31,7 +31,8 @@ export function About() {
         />
         <div data-reveal="group" className="grid gap-6 text-lg leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-12">
           <p>
-            I study how <strong className="font-semibold text-foreground">markets, customers and brands</strong> work,
+            I’m Sandip Pal (<span lang="bn">সন্দীপ পাল</span>), a marketer and AI builder based in Bengaluru, India. I
+            study how <strong className="font-semibold text-foreground">markets, customers and brands</strong> work,
             then use AI to build the tools I need, and a camera to tell the story.
           </p>
           <p>
